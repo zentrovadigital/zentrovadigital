@@ -1,0 +1,196 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0a0a0c;
+  --color-surface: #141418;
+  --color-surface-elevated: #191920;
+  --color-gold: #d4af37;
+  --color-gold-soft: #e6c96a;
+  --color-gold-muted: #a68829;
+  --color-indigo-accent: #4f46e5;
+  --color-indigo-soft: #6366f1;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Manrope", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Playfair Display", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #0a0a0c;
+    color: #f5f5f7;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: #0a0a0c;
+    color: #f5f5f7;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+/* Luxury glass surface utility */
+.glass-card {
+  background: linear-gradient(
+    180deg,
+    rgba(24, 24, 30, 0.78) 0%,
+    rgba(20, 20, 24, 0.88) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(212, 175, 55, 0.32);
+}
+
+/* Champagne gold primary button glow */
+.btn-gold {
+  background: linear-gradient(135deg, #e5c454 0%, #d4af37 55%, #be9726 100%);
+  color: #0a0a0c;
+  box-shadow:
+    0 0 24px rgba(212, 175, 55, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-gold:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    0 0 34px rgba(212, 175, 55, 0.44),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  transform: translateY(-1px);
+}
+
+.btn-gold:active {
+  transform: translateY(0);
+}
+
+/* Smooth compositor-only scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Modal animation */
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-modal-in {
+  animation: modalIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle selection styling */
+::selection {
+  background: rgba(212, 175, 55, 0.28);
+  color: #ffffff;
+}
+
+/* Luxury champagne gold range slider for Aurelia ROI calculator */
+.aurelia-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.aurelia-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f0d473 0%, #d4af37 60%, #b08b1f 100%);
+  border: 2px solid #0b0d11;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.55);
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.aurelia-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+.aurelia-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #f0d473 0%, #d4af37 60%, #b08b1f 100%);
+  border: 2px solid #0b0d11;
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.55);
+  cursor: pointer;
+}
+
+.aurelia-slider:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 6px;
+}
+
+.btn-emerald {
+  background-color: #064e3b;
+  color: #ffffff;
+  transition:
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-emerald:hover {
+  background-color: #075f48;
+  box-shadow: 0 8px 24px rgba(6, 78, 59, 0.22);
+  transform: translateY(-1px);
+}
+
+.btn-emerald:active {
+  transform: translateY(0);
+}
